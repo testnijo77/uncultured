@@ -43,11 +43,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hud div{display:flex;gap:10px;align-items:center;padding-top:10px;font-size:23px;font-weight:bold;text-shadow:0 0 5px var(--ink),0 0 5px var(--ink)}
 .mute{width:42px;height:42px;padding:8px;border:0;border-radius:50%;background:var(--ink)}
 .mute svg{width:26px;height:26px}
-.stamp{position:absolute;z-index:3;left:0;right:0;bottom:92px;text-align:center;font:calc(clamp(62px,16vmin,124px)*var(--k,1))/1 var(--loud);letter-spacing:1px;color:#e8432c;-webkit-text-stroke:12px var(--bone);paint-order:stroke fill;pointer-events:none}
+.stamp{position:absolute;z-index:3;left:0;right:0;bottom:100px;text-align:center;font:calc(clamp(62px,16vmin,124px)*var(--k,1))/1 var(--loud);letter-spacing:1px;color:#e8432c;-webkit-text-stroke:12px var(--bone);paint-order:stroke fill;pointer-events:none}
 .stamp span{display:inline-block;transform:rotate(-5deg)}
 .stamp.on span{animation:slam .28s cubic-bezier(.2,.9,.3,1)}
 .stamp.c{color:#e09a12;-webkit-text-stroke-color:var(--ink)}.stamp.s{color:#2a7d6b}
-.stamp.w{color:#fffaf0;-webkit-text-stroke-color:var(--ink);font-size:clamp(44px,11vmin,80px)}
+.stamp.w{color:#ffd45e;-webkit-text-stroke-width:0!important;font-size:clamp(38px,8vmin,64px)!important;letter-spacing:3px}
+.stamp.w span{background:var(--ink);border:3px solid #fffaf0;box-shadow:0 0 0 4px var(--ink);padding:.16em .4em .12em;transform:rotate(-2deg)}
+#game .stamp.w{bottom:112px}:where(.h540) #game .stamp.w{font-size:32px!important;bottom:108px}
 @keyframes slam{from{transform:rotate(-14deg) scale(3.2);opacity:0}}
 .shake{animation:shake .32s .12s}
 @keyframes shake{20%{transform:translate(-9px,5px)}45%{transform:translate(8px,-5px)}70%{transform:translate(-5px,3px)}}
@@ -115,7 +117,7 @@ input:focus{outline:0;border-color:#ffd070}
 #debt{position:absolute;z-index:4;top:50px;left:max(14px,calc(50% - 266px));color:var(--bone);font-weight:bold;font-size:19px;text-shadow:0 0 5px var(--ink),0 0 5px var(--ink),0 0 3px var(--ink)}
 @media(max-width:620px){.host{padding-top:22px}#debt[hidden]~.host{padding-top:0}}
 @media(min-width:621px){#game .side{bottom:0!important;height:62%}}
-:where(.h540) #game .uncbox{bottom:30px}:where(.h540) #game .side{bottom:60px;height:46%}:where(.h540) .side b{font-size:17px}:where(.h540) #game .stamp{bottom:70px;font-size:calc(50px*var(--k,1));-webkit-text-stroke-width:9px}:where(.h540) .track{height:58px}:where(.h540) .track svg{height:42px}:where(.h540) .scroll{min-height:62px;font-size:23px;padding:9px 12px}:where(.h540) .ground{padding:8px 0}:where(.h540) .host{top:46px;font-size:19px}
+:where(.h540) #game .uncbox{bottom:30px}:where(.h540) #game .side{bottom:60px;height:46%}:where(.h540) .side b{font-size:17px}:where(.h540) #game .stamp{bottom:97px;font-size:calc(46px*var(--k,1));-webkit-text-stroke-width:9px}:where(.h540) .track{height:58px}:where(.h540) .track svg{height:42px}:where(.h540) .scroll{min-height:62px;font-size:23px;padding:9px 12px}:where(.h540) .ground{padding:8px 0}:where(.h540) .host{top:58px;font-size:18px}:where(.h540) #game .host{padding-top:0}:where(.h540) .host b{padding:4px 12px 5px}
 :where(.calm) .shake,:where(.calm) .stamp.on span{animation:none}
 .fine{margin:14px 0 4px;text-align:center;font-size:14px;color:#f1e8d2;opacity:.75}
 .treat{flex:1;position:relative;padding:0;border:0;background:none;width:100%;min-height:0;display:flex;flex-direction:column}
@@ -171,6 +173,19 @@ input:focus{outline:0;border-color:#ffd070}
 #start .foot h2{margin-bottom:12px}
 :where(.h620) .how svg{width:24px;height:24px}:where(.h620) .how li{font-size:16px}:where(.h620) .how{margin-bottom:11px}:where(.h620) #start .foot{padding:10px 0 12px}:where(.h620) #start .foot h2{font-size:26px;margin:0 0 8px}:where(.h620) #start .ai{margin-top:8px!important}
 :where(.h430) .how li{display:flex;align-items:center;justify-content:center;gap:6px;max-width:none}:where(.h430) .how br{display:none}:where(.h430) #start .art{min-height:84px}:where(.h430) #start .btn{padding:6px}:where(.h430) .how svg{margin:0;width:20px;height:20px;flex:none}
+/* ---------- the quest: a banner before the game, a small one while playing ---------- */
+.quest{position:relative;z-index:3;margin:-52px 0 18px;background:var(--gold);color:var(--ink);border:4px solid var(--ink);box-shadow:0 0 0 3px var(--gold),0 9px 0 3px rgba(26,19,34,.55);padding:22px 12px 13px;transform:rotate(-1.5deg);animation:drum .45s .15s cubic-bezier(.2,.9,.3,1.3) backwards}
+@keyframes drum{from{transform:rotate(-7deg) scale(1.35);opacity:0}}
+#start .quest #today{position:absolute;left:50%;top:-17px;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#ffd45e;font-size:18px;font-weight:bold;line-height:1;padding:7px 14px 8px}
+#start .quest h2{font:clamp(31px,9.2vw,42px)/1.02 var(--loud);letter-spacing:.5px;text-transform:uppercase;margin:0}
+#start .art{margin-bottom:-14px}#start .uncbox,#start .side{margin-bottom:14px}
+#goal{flex:0 1 auto;margin:9px 8px 0;background:var(--gold);color:var(--ink);border:2px solid var(--ink);font:16px/1.02 var(--loud);letter-spacing:.3px;text-transform:uppercase;text-align:center;text-wrap:balance;padding:5px 9px 4px;transform:rotate(-1deg)}
+.hud>svg{flex:none}.hud>div{flex:none}
+@media(max-width:480px){#goal{font-size:14px;padding:5px 6px 3px}.hud>svg{width:72px;height:43px}}
+@media(max-width:350px){#goal{font-size:12px;margin:8px 4px 0}}
+:where(.calm) .quest{animation:none}
+:where(.h620) .quest{margin:-34px 0 13px;padding:17px 10px 9px}:where(.h620) #start .quest h2{font-size:27px}
+:where(.h430) .quest{margin:-20px 0 11px;padding:13px 10px 6px}:where(.h430) #start .quest h2{font-size:23px}:where(.h430) #start .quest #today{font-size:15px;padding:4px 10px 5px;top:-14px}
 /* ---------- idle: small signs of life ---------- */
 .alive{transform-origin:150px 330px;animation:breathe 3.6s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.006,1.017)}}
@@ -204,7 +219,7 @@ input:focus{outline:0;border-color:#ffd070}
  <section class="big" id="start">
   <h1 class="logo"><i>UNC</i>ULTURED</h1><p class="tag">The art of bad decisions</p>
   <div class="art"><div class="sun"></div><svg class="hills" viewBox="0 0 276 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="uncbox" id="u0"></div><div class="side" id="side0"></div></div>
-  <div class="foot"><div class="wrap"><p id="today">Today's quest</p><h2 id="quest"></h2><ol class="how" aria-label="How to play">
+  <div class="foot"><div class="wrap"><div class="quest"><p id="today">Today's quest</p><h2 id="quest"></h2></div><ol class="how" aria-label="How to play">
 <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 L11 22 L27 6 L34 13 L18 29 Z" fill="#e0a83a" stroke="#efe6d2" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 32 L11 22 L18 29 Z" fill="#efe6d2"/></svg><span>Type what <br>you'd do</span></li>
 <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="14" fill="#fffaf0" stroke="#e0a83a" stroke-width="3"/><path d="M20 12 V21 L27 25" fill="none" stroke="#b92d1f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Beat <br>the clock</span></li>
 <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 V7" stroke="#e0a83a" stroke-width="3"/><rect x="7" y="9" width="26" height="24" rx="9" fill="#e8432c"/><path d="M11 17 H29 M11 25 H29" stroke="#ffc65a" stroke-width="2.5"/><path d="M13 8 H27 M13 34 H27" stroke="#e0a83a" stroke-width="4"/></svg><span>Fail 3 times, <br>you're dead</span></li></ol><button class="btn" id="play">Start the quest</button><p class="ai">An AI reads your answers. Keep your secrets.</p></div></div>
@@ -216,7 +231,7 @@ input:focus{outline:0;border-color:#ffd070}
  <section id="game" hidden style="display:contents">
   <div class="art" id="art"><div class="sun"></div><svg class="hills" viewBox="0 0 276 100" preserveAspectRatio="none" aria-hidden="true"></svg>
    <div class="uncbox" id="u1"></div><div class="side" id="side"></div>
-   <div class="hud"><svg id="lives" viewBox="0 0 84 50" role="img"></svg><div><span id="count"></span><button class="mute" id="mute" type="button" aria-label="Mute sound"></button></div></div>
+   <div class="hud"><svg id="lives" viewBox="0 0 84 50" role="img"></svg><b id="goal"></b><div><span id="count"></span><button class="mute" id="mute" type="button" aria-label="Mute sound"></button></div></div>
    <div id="debt" hidden></div><div class="host" id="host" aria-live="polite"></div><div class="note" id="note" aria-hidden="true"></div><div class="stamp" id="stamp" aria-live="assertive"></div>
   </div>
   <div class="mid"><div class="wrap"><div class="scroll" id="text" aria-live="polite"></div></div></div>
@@ -1667,7 +1682,7 @@ const vv=window.visualViewport,fit=()=>{app.style.setProperty('--h',(vv?vv.heigh
 (vv||window).addEventListener('resize',fit);vv&&vv.addEventListener('scroll',fit);fit();
 const duo=()=>form==='gerald'?side('side0',unc,'rage'):side('side0',gerald,'squint');
 show('u0','tired',1);setMute();duo();
-const intro=()=>{$('quest').textContent=QU.title;$('today').textContent=QI!==today?(mem.done?'Today is done. Bonus quest:':'Bonus quest. Just for fun.'):mem.done?"You already played today. This one's just for fun.":"Today's quest";app.className=''};
+const intro=()=>{$('quest').textContent=$('goal').textContent=QU.title;$('today').textContent=QI!==today?(mem.done?'Today is done. Bonus quest':'Bonus quest'):mem.done?"Already played. Just for fun:":"Today's quest";app.className=''};
 const asked=/[?&]quest=(\d+)/.exec(location.search);useQuest(asked&&QUESTS[asked[1]-1]?asked[1]-1:mem.done?freshQuest():today);intro();
 </script>
 </body>
