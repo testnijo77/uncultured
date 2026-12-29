@@ -82,6 +82,7 @@ input:focus{outline:0;border-color:#ffd070}
 .foot p{margin:0;font-size:20px}
 .btn{display:block;width:100%;background:var(--bone);color:var(--ink);border:3px solid var(--ink);box-shadow:0 0 0 3px var(--gold);font-size:25px;font-weight:bold;padding:12px}
 .btn:active{transform:translateY(2px)}
+.btn.next{margin-top:14px;background:var(--gold)}
 .btn.two{background:none;color:var(--bone);box-shadow:none;border:0;font-size:18px;padding:12px;font-weight:normal;text-decoration:underline}
 #end{overflow:auto}
 #end .art{flex:1 0 170px}
@@ -114,8 +115,8 @@ input:focus{outline:0;border-color:#ffd070}
 #debt{position:absolute;z-index:4;top:50px;left:max(14px,calc(50% - 266px));color:var(--bone);font-weight:bold;font-size:19px;text-shadow:0 0 5px var(--ink),0 0 5px var(--ink),0 0 3px var(--ink)}
 @media(max-width:620px){.host{padding-top:22px}#debt[hidden]~.host{padding-top:0}}
 @media(min-width:621px){#game .side{bottom:0!important;height:62%}}
-@media(max-height:540px){#game .uncbox{bottom:30px}#game .side{bottom:60px;height:46%}.side b{font-size:17px}#game .stamp{bottom:70px;font-size:calc(50px*var(--k,1));-webkit-text-stroke-width:9px}.track{height:58px}.track svg{height:42px}.scroll{min-height:62px;font-size:23px;padding:9px 12px}.ground{padding:8px 0}.host{top:46px;font-size:19px}}
-@media(prefers-reduced-motion:reduce){.shake,.stamp.on span{animation:none}}
+:where(.h540) #game .uncbox{bottom:30px}:where(.h540) #game .side{bottom:60px;height:46%}:where(.h540) .side b{font-size:17px}:where(.h540) #game .stamp{bottom:70px;font-size:calc(50px*var(--k,1));-webkit-text-stroke-width:9px}:where(.h540) .track{height:58px}:where(.h540) .track svg{height:42px}:where(.h540) .scroll{min-height:62px;font-size:23px;padding:9px 12px}:where(.h540) .ground{padding:8px 0}:where(.h540) .host{top:46px;font-size:19px}
+:where(.calm) .shake,:where(.calm) .stamp.on span{animation:none}
 .fine{margin:14px 0 4px;text-align:center;font-size:14px;color:#f1e8d2;opacity:.75}
 .treat{flex:1;position:relative;padding:0;border:0;background:none;width:100%;min-height:0;display:flex;flex-direction:column}
 #treat .art{width:100%}
@@ -134,8 +135,7 @@ input:focus{outline:0;border-color:#ffd070}
 .slip small{display:block;margin-top:8px;font-size:15px;color:#b92d1f;font-weight:bold}
 .open .slip{visibility:visible;transform:translateX(-50%) rotate(-1.5deg);transition:transform .45s .16s cubic-bezier(.2,.9,.3,1.12)}
 #treat .btn{transition:opacity .25s .5s}#treat .btn.wait{opacity:0;pointer-events:none}
-@media(max-height:540px){.slip{font-size:23px;bottom:16px;padding:9px 12px 7px}.treat .host{top:10px}}
-@media(prefers-reduced-motion:reduce){.ck .whole,.open .crumb{animation:none}.open .crumb{visibility:hidden}.half,.open .slip{transition:none}}
+:where(.h540) .slip{font-size:23px;bottom:16px;padding:9px 12px 7px}:where(.h540) .treat .host{top:10px}
 .scale{position:relative;width:min(290px,92%);height:12px;margin:12px auto 8px;border:2px solid var(--ink);background:linear-gradient(90deg,#e0a83a 0 10%,#cfc4a8 10% 40%,#a39c8c 40% 60%,#d98a5a 60% 90%,#b92d1f 90%)}
 .scale i{position:absolute;top:-7px;width:8px;height:22px;margin-left:-4px;background:var(--ink);border:2px solid #fffaf0;box-sizing:content-box}
 #end .tier{font-size:25px;font-weight:bold;margin:4px 0 0}#end .rank:empty{display:none}#end .rank{font-weight:bold;color:#b92d1f}
@@ -156,8 +156,8 @@ input:focus{outline:0;border-color:#ffd070}
 .judging #art{overflow:visible}.judging #art .uncbox{clip-path:inset(-200px -100vw 0)}.ground{position:relative}
 .judging input{color:transparent;caret-color:transparent}.judging .go{transform:scale(.88);opacity:.55}.go{transition:transform .1s,opacity .1s}
 .judging #foe{animation:hop .22s ease-in-out infinite alternate}@keyframes hop{to{translate:0 -4px}}
-@media(max-height:540px){.note{bottom:92px}.note b{font-size:21px;padding:6px 12px 8px}}
-@media(prefers-reduced-motion:reduce){.uncbox.reads,.note.on i,.judging #foe{animation:none}.note.toss,.note.take{visibility:hidden}}
+:where(.h540) .note{bottom:92px}:where(.h540) .note b{font-size:21px;padding:6px 12px 8px}
+.calm .uncbox.reads{animation:lean .3s .2s ease-out both}.calm .note.toss b{animation:sink .35s .1s ease-in both}@keyframes sink{from{transform:rotate(-3deg)}to{transform:translateY(60px) rotate(-3deg);opacity:0}}
 /* ---------- phones and big screens ---------- */
 #app,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}html{overscroll-behavior:none}
 .art,.hud,.track,.logo,.tag,.btn,.go,.mute{-webkit-user-select:none;user-select:none}
@@ -165,12 +165,12 @@ input:focus{outline:0;border-color:#ffd070}
 .ai{font-size:15px!important;opacity:.7;margin-top:14px!important}
 @media(min-width:1000px) and (min-height:820px){.mid,.track,.ground,.foot,.hud,.host,.note,.tag,#debt,.side b,.slip{zoom:1.3}}
 @media(min-width:1000px) and (min-height:1200px){.mid,.track,.ground,.foot,.hud,.host,.note,.tag,#debt,.side b,.slip{zoom:1.6}}
-@media(max-height:430px){#start .logo{padding-top:8px;font-size:44px}#start .tag{display:none}.foot{padding:10px 0 12px}.foot h2{font-size:25px;margin:2px 0 10px}#start .ai{margin-top:8px!important}.btn{padding:8px}}
+:where(.h430) #start .logo{padding-top:8px;font-size:44px}:where(.h430) #start .tag{display:none}:where(.h430) .foot{padding:10px 0 12px}:where(.h430) .foot h2{font-size:25px;margin:2px 0 10px}:where(.h430) #start .ai{margin-top:8px!important}:where(.h430) .btn{padding:8px}
 .how{list-style:none;margin:0 0 16px;padding:0;display:flex;justify-content:center;gap:8px}
 .how li{flex:1 1 0;max-width:150px;font-size:18px;line-height:1.05}.how svg{display:block;width:32px;height:32px;margin:0 auto 4px}
 #start .foot h2{margin-bottom:12px}
-@media(max-height:620px){.how svg{width:24px;height:24px}.how li{font-size:16px}.how{margin-bottom:11px}#start .foot{padding:10px 0 12px}#start .foot h2{font-size:26px;margin:0 0 8px}#start .ai{margin-top:8px!important}}
-@media(max-height:430px){.how li{display:flex;align-items:center;justify-content:center;gap:6px;max-width:none}.how br{display:none}#start .art{min-height:84px}#start .btn{padding:6px}.how svg{margin:0;width:20px;height:20px;flex:none}}
+:where(.h620) .how svg{width:24px;height:24px}:where(.h620) .how li{font-size:16px}:where(.h620) .how{margin-bottom:11px}:where(.h620) #start .foot{padding:10px 0 12px}:where(.h620) #start .foot h2{font-size:26px;margin:0 0 8px}:where(.h620) #start .ai{margin-top:8px!important}
+:where(.h430) .how li{display:flex;align-items:center;justify-content:center;gap:6px;max-width:none}:where(.h430) .how br{display:none}:where(.h430) #start .art{min-height:84px}:where(.h430) #start .btn{padding:6px}:where(.h430) .how svg{margin:0;width:20px;height:20px;flex:none}
 /* ---------- idle: small signs of life ---------- */
 .alive{transform-origin:150px 330px;animation:breathe 3.6s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.006,1.017)}}
@@ -196,7 +196,7 @@ input:focus{outline:0;border-color:#ffd070}
 .flock path{transform-box:fill-box;transform-origin:50% 60%;animation:flap .42s ease-in-out infinite alternate}.flock path{vector-effect:non-scaling-stroke}@keyframes flap{to{transform:scaleY(.25)}}
 .sky i{top:-20px;width:11px;height:9px;background:var(--pt);border-radius:90% 10% 80% 20%;animation:petal 13s linear infinite;transition:background .35s}
 @keyframes petal{25%{transform:translate(34px,26vh) rotate(150deg)}50%{transform:translate(4px,52vh) rotate(260deg)}75%{transform:translate(46px,78vh) rotate(420deg)}100%{transform:translate(18px,104vh) rotate(560deg)}}
-@media(prefers-reduced-motion:reduce){.alive,.eye,.lid,.pup,.brow,.beard,.steam path,.neck,.sky *{animation:none}.flock,.sky i{display:none}.cl{transform:translateX(var(--at))}}
+.calm .flock{display:none}
 </style>
 </head>
 <body>
@@ -315,6 +315,8 @@ function gerald(s){
 const $=i=>document.getElementById(i),app=$('app');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const show=(id,s,full)=>{$(id).innerHTML=`<svg viewBox="0 -12 300 ${full?342:268}" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Unc Tzu"><g class="alive">${({goose,addict,gerald}[form]||unc)(s)}</g></svg>`};
+// phones switch this on by themselves in battery saver: then no shaking and spinning, but Unc stays alive
+const slow=matchMedia('(prefers-reduced-motion:reduce)'),calm=()=>slow.matches||/[?&]calm/.test(location.search),still=()=>document.documentElement.classList.toggle('calm',calm());still();slow.addEventListener&&slow.addEventListener('change',still);
 let form='unc',morphing=0;
 function morph(id,to,s,full,done){if(morphing)return;morphing=1;const b=$(id);b.classList.add('wob');poof();to==='unc'?noise(UNC,'tired',.75):form==='unc'&&noise(UNC,'shock');setTimeout(()=>b.insertAdjacentHTML('afterend',puff()),200);setTimeout(()=>{form=to;show(id,to==='goose'||to==='gerald'?'honk':to==='addict'?'soft':s,full);b.classList.remove('wob');to==='goose'||to==='gerald'?honk():to==='addict'&&(scratch(1),noise(UNC,'giggle',.35,1.05));to==='goose'&&noise(UNC,'shock',.6)},640);setTimeout(()=>{document.querySelectorAll('.puff').forEach(x=>x.remove());show(id,s,full);morphing=0;done&&done()},1500)}
 // a small head next to the big one: Gerald visiting Unc, or Unc thrown out by Gerald
@@ -1220,157 +1222,89 @@ for(const Q of QUESTS){Q.path??=['start','*2','mid','last','word','end'];
  for(const k in Q.q)if(Array.isArray(Q.q[k])){const [t,foe,note,...r]=Q.q[k];Q.q[k]={t,foe,note,r,s:k==='word'?8:k==='start'?20:t.length>45?16:14,word:k==='word'?1:0}}}
 
 // Fortune cookies for players who win. One line each, picked at random, no repeats until all were seen.
-const COOKIES=`You will meet someone new. Apologize.
-Trust your gut. Not after kebab.
-Big changes are coming. Not for you.
-The answer is no. Stop texting.
-This cookie was for someone else.
-You're closer than you think. To the wrong thing.
-A friend is thinking of you. He wants his charger back.
-Money can't buy happiness. You can't test that.
-Follow your heart. It's lost too.
-Someone admires you. From very far away. On purpose.
-Drink water. That's it. That's the wisdom.
-Today is the first day of the same thing.
-Your secret is safe. Nobody was listening.
-Good things come to those who leave the house.
-You have a great smile. Use it before you speak.
-He's not busy.
-She saw it. She saw it on Monday.
-Be yourself. We tried everything else.
-Your ex is happy. Sorry. It's a small cookie.
-Never give up. Except that. Give that up.
-You will travel far. The bus won't stop.
-Your hard work will pay off. For your boss.
-Love is around the corner. You turned left.
-Sleep on it. Then keep sleeping.
-Don't cut your own hair. Not even a little.
-A stranger will change your life. Lock your bike.
-You're one of a kind. We checked. Thank God.
-Read the terms and conditions. You sold a kidney.
-Your mother was right. About him too.
-Call your grandma. She's got gossip.
-The early bird gets the worm. Sleep in.
-Confidence is key. You lost your keys.
-You will soon be rich. In experience.
-It's not a phase. It's a pattern.
-Delete the draft. You know which one.
-Your haircut is a conversation. A long one.
-Everything happens for a reason. The reason is you.
-Tomorrow you'll be wiser. Low bar.
-Say yes more often. Not to that.
-Your talent is hidden. Very well.
-Take the stairs. The elevator talks about you.
-A great opportunity called. You don't pick up unknown numbers.
-Forgive your enemies. Remember their addresses.
-You'll find what you're looking for. In your other pants.
-The group chat has a second group chat.
-You are the friend they warn people about.
-Wash the cup. It's been in your room since March.
-Someone will ask for help moving. Be sick.
-Your vibe attracts your tribe. That explains it.
-Life is short. So was that relationship.
-Don't go to the gym angry. Don't lie either.
-One day you'll laugh about this. We already do.
-You will win an argument. In the shower.
-Check your bank account. Actually, don't.
-Dance like nobody's watching. Someone filmed it.
-You're not late. You're a surprise.
-Your phone knows. It's disappointed too.
-Buy the good toilet paper. You're worth it.
-A door closes. It says pull.
-Learn from your mistakes. You'll be a professor.
-You have main character energy. In a documentary about scams.
-Your aura is fine. Your browser history isn't.
-Three more business days. It's always three more.
-Listen more. You've said enough.
-It wasn't the dog.
-You will receive a compliment. It's meant for the shoes.
-Never trust a skinny pigeon.
-Patience. The noodles are still hot.
-You'll be famous. Locally. For one thing.
-Don't reply all.
-The plant is dead. Stop watering it.
-You are stronger than you look. You'd have to be.
-Your future is bright. Check the stove.
-Someone is talking about you. It's a group.
-Start small. Shower.
-You deserve better. So do they.
-Keep going. Someone has to be last.
-A wise man says little. Try it.
-Your soulmate is out there. Hiding.
-Eat the cookie, not the paper. Not again.
-You can't fix him. You can't fix a chair.
-The gym misses you. Your money doesn't stop there.
-You peaked today. Enjoy it.
-Beware of a man named Kevin.
-He who hesitates still has eyebrows.
-Your password is your birthday. Everyone knows.
-Never fight someone in sandals. They're not afraid.
-Your plan is good. For a raccoon.
-Adventure awaits. It wants your credit card number.
-You will find love at the supermarket. Self-checkout.
-Don't say "you too" to the waiter. You will.
-Rest now. You did almost nothing.
-Your car is making that sound on purpose.
-A long journey starts with a wrong turn.
-Your parents had a favorite. Ask your brother.
-You'll get a sign. It says no parking.
-Say sorry first. Win later.
-Never go shopping hungry. You own nine cheeses.
-You're not overthinking. They really did mean that.
-The walls are thin. Your neighbors voted.
-A quiet mind is a happy mind. Yours is a zoo.
-You bring people together. Against you.
-Someone will wave at you. Not at you.
-Your best days are ahead. So is Monday.
-Don't start a podcast.
-You will soon meet your equal. He's nine.
-Never lend money to a man with two phones.
-Bring a jacket. You know what your mom said.
-The bill comes for everyone. Go to the toilet now.
-Your landlord dreams of you. Badly.
-You're a natural. Disaster.
-Learn to cook one thing. Cereal doesn't count.
-Be the change. You owe two euros.
-You look tired. This is a cookie and it can tell.
-Your horoscope called in sick.
-An old friend will write. It's a pyramid scheme.
-The universe has a plan. You're in the footnotes.
-Don't trust the fart.
-Respect your elders. One of them is 34.
-You'll be missed. By autocorrect.
-Pick your battles. Not that one. He's huge.
-Your sweater has a stain. It always had.
-Speak from the heart. Mute your mic first.
-You will inherit something. It's the nose.
-Happiness is a warm bed. Work is a crime.
-Never text after midnight. Especially "u up".
-Today you were brave. Tomorrow, be normal.
-A cat has judged you. It was fair.
-Your calling is out there. Straight to voicemail.
-Success is 90% showing up. You're in bed.
-You have a face for radio. And a voice for email.
-Don't get bangs.
-You will soon understand taxes. No you won't.
-The truth will set you free. The lie was funnier.
-Your opinion matters. To the survey.
-Take a deep breath. Now you know. It's the bin.
-You owe someone a call. They're relieved.
-Never challenge a grandma at cards.
-You're not a morning person. Afternoon was a lie too.
-Every ending is a beginning. This one's just an ending.
-Your lucky day was last Tuesday. You napped.
-Don't meet your heroes. They sell cookies now.
-Keep the receipt. Trust me.
-You are loved. The evidence is thin, but it's there.
-Nobody noticed. Until you explained it.
-You'll know it when you see it. You just walked past.
-Somebody believes in you. Statistically.
-Leave the party early. Take a plate.
-The cookie is stale. The advice is worse.
-You won. Don't make it weird.
-Unc bakes these at night. Don't ask about the hair.`.split('\n');
+const COOKIES=`Help. Unc locked me in the cookie factory.
+You just ate the paper, didn't you.
+Your next fart is a gamble. Fold.
+Big things are coming. It's a bus. Move.
+You will be rich. Wait, wrong cookie.
+A goose knows where you live.
+Go left. No. OTHER left. Too late.
+Never sneeze and fart at once. Pick one.
+This cookie was on the floor.
+You clap when the plane lands. We know.
+Stop googling it. It's gas.
+Someone saw you pick it. And eat it.
+You had three wishes. You used two on parking.
+Free advice: pants.
+Tonight, 2 a.m., you'll remember 2014. All of it.
+Look behind you. lol.
+Your mom told everyone about the rash.
+Love is coming. With an ankle monitor.
+You'd die first in a horror movie. "Hello? Who's there?"
+The dog doesn't love you. It's the ham.
+Your lucky animal is roadkill.
+Never microwave fish at work. They will find you.
+Your screen time called the police.
+You will step in something wet. In socks.
+One of your toes is planning something.
+Don't lick it. I know you're thinking about it.
+Someone here ate glue as a kid. It's you.
+You're built like a wet sandwich.
+You will fight a goose. Money's on the goose.
+Say "moist" out loud. Now look at everyone.
+Your Wi-Fi name is why they hate you.
+Error 404. Wisdom not found.
+You have two brain cells. They're divorced.
+Bro, it's a cookie. Get a therapist.
+Your forehead has its own zip code.
+They can see the bald spot. They took a vote.
+You will get rizz. In the next life.
+Unc licked this one.
+Your grandma can do more push-ups.
+Put the scissors down. Bangs won't fix this.
+You will be hit by a very slow scooter.
+That wasn't chocolate.
+You run like you're carrying soup.
+Call in sick. Say "it's leaking". No questions.
+You'll find five euros. Then a bear.
+If found, please return this idiot to their mom.
+Your shoelace is open. Made you look.
+Don't sit on the office printer again, Brian.
+You still owe the school a library book. Plus one kidney.
+Crying in the shower saves water.
+You told the waiter "you too". He tells everyone.
+Your crush found your old YouTube channel.
+There's a spider. It's fine. It moved.
+No.
+lol no.
+Ask again when you've showered.
+Never trust a man with clean Crocs.
+You snore in two languages.
+They all heard it. It echoed.
+You're not the main character. You're the guy who gets eaten.
+67. That's the whole fortune.
+You will live to 100. Smelling like this.
+Delete your search history. No, ALL of it.
+You pushed a door that says pull. It was automatic.
+You look like your passport photo.
+Every time you dance, a DJ quits.
+Your cat told the other cats.
+You're reading this on the toilet. Wipe.
+This was the last cookie. A child is crying.
+You'll win the lottery. The ticket's in the washing machine.
+You ate four spiders last night. One says hi.
+Your ex upgraded. It's the guy from the gym.
+Don't trust that fart. I repeat. Don't.
+You'll meet a tall stranger. It's a lamp. You're drunk.
+Your neighbor heard you sing. He's moving.
+You waved back. They meant the guy behind you.
+Never fight a man in one flip-flop. He's lost everything.
+You will get a call. It's your car's extended warranty.
+You're about to say "one more episode". Liar.
+Your belly button has a smell. Don't check. You checked.
+Beware of Kevin.
+Your milk expired in March. You're about to find out.
+You won. Now touch grass.`.split('\n');
 
 let QI=0,QU,Q;const useQuest=i=>{QI=i;QU=QUESTS[i];Q=QU.q};
 const fill=s=>s.replace(/\{x\}/g,QU.x);
@@ -1623,8 +1557,8 @@ $('form').addEventListener('submit',e=>{e.preventDefault();if(phase==='type'){if
 // The answer leaves the input as a note, lands in front of Unc and he reads it until the verdict is there.
 const READ=780;
 function hand(raw){const n=$('note'),from=$('in').getBoundingClientRect();n.innerHTML=`<b><i>${esc(raw.trim()||'...')}</i></b>`;n.className='note on';app.classList.add('judging');$('u1').classList.add('reads');
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const b=n.firstChild,to=b.getBoundingClientRect(),x=from.left-to.left,y=from.top-to.top;
- b.animate([{transform:`translate(${x}px,${y}px)`,easing:'cubic-bezier(.2,.7,.4,1)'},{transform:`translate(${x*.25}px,${y*.12-34}px) rotate(8deg) scale(1.16)`,offset:.68,easing:'ease-in'},{transform:'rotate(-3deg) scale(.95)',offset:.9},{transform:'rotate(-3deg)'}],{duration:360})}
+ const b=n.firstChild,to=b.getBoundingClientRect(),x=from.left-to.left,y=from.top-to.top;
+ b.animate(calm()?[{transform:`translate(0,${y}px) rotate(-3deg)`,easing:'ease-out'},{transform:'rotate(-3deg)'}]:[{transform:`translate(${x}px,${y}px)`,easing:'cubic-bezier(.2,.7,.4,1)'},{transform:`translate(${x*.25}px,${y*.12-34}px) rotate(8deg) scale(1.16)`,offset:.68,easing:'ease-in'},{transform:'rotate(-3deg) scale(.95)',offset:.9},{transform:'rotate(-3deg)'}],{duration:360})}
 function unhand(how){$('note').className='note '+how;app.classList.remove('judging');$('u1').classList.remove('reads')}
 function submit(){phase='judge';cancelAnimationFrame(raf);quiet();const raw=$('in').value,j=judge(cur,raw);say('');$('stamp').className='stamp';$('stamp').innerHTML='';hand(raw);
  const drum=()=>[0,.09,.18,.27,.36].forEach(a=>toot(95,.09,.25,{at:a,type:'sine',to:60}));drum();
@@ -1707,29 +1641,34 @@ function standing(r,p){const n=r.players,o=n-1;
  const u=Math.floor(r.lower/o*100),c=Math.floor(r.higher/o*100);
  return Math.max(u,c)<60?`Right in the middle of ${n} winners. Nobody will remember you.`:u>=c?`More uncultured than ${u}% of winners today.`:`More cultured than ${c}% of winners today.`}
 const rankMe=p=>location.protocol.startsWith('http')?fetch('/score',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({day,pct:p,add:true}),signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():null).then(r=>r&&r.players>0?standing(r,p):'').catch(()=>''):Promise.resolve('');
+// Quests played on this device, oldest first. New ones come first, then the one played longest ago.
+// Today's and tomorrow's daily quest are never handed out as a bonus.
+const oldQuests=()=>{try{const h=JSON.parse(localStorage.getItem('unc-quests'));return Array.isArray(h)?h:[]}catch{return []}};
+const played=i=>{try{localStorage.setItem('unc-quests',JSON.stringify([...oldQuests().filter(x=>x!==i),i]))}catch{}};
+const freshQuest=()=>{const h=oldQuests(),l=QUESTS.map((_,i)=>i).filter(i=>i!==QI&&i!==today&&i!==(today+1)%QUESTS.length),n=l.filter(i=>!h.includes(i));return n.length?pick(n):h.find(i=>l.includes(i))};
 function finish(){if(G1.lives>0&&G1.got&&!G1.cookie){morphing=0;phase='end';$('in').blur();return treat()}morphing=0;phase='end';quiet();$('in').blur();const won=G1.lives>0,rated=won&&!!G1.got,L=G1.log,c=r=>L.filter(x=>x.res===r).length,T=G1.tags,top=Object.keys(T).sort((a,b)=>T[b]-T[a])[0];
  let p=38+c('c')*8+c('b')*11+c('d')*18-c('s')*6+(T.junk||0)*7+(T.swear||0)*7+(T.violent||0)*6+(T.rude||0)*9+(T.chat||0)*3-(T.polite||0)*7;p=Math.max(3,Math.min(99,p));
  const title=!won?{violent:'Lost a Fight Over '+QU.noun,rude:'Died Arguing With Unc',chat:'Died Chatting',junk:'Death by Keyboard',slow:'Died Waiting',swear:'Died Swearing'}[top]||'Died Near '+QU.noun:{violent:QU.noun+' Criminal',liar:`Certified ${QU.noun} Liar`,rude:'Came Here to Insult Unc',chat:'Came Here to Chat',gamble:'Bad Influence',polite:'Suspiciously Nice',junk:'Keyboard Survivor',swear:'Unc\'s Least Favorite',aura:'Aura Farmer',slow:'Slowest Shopper Alive'}[top]||(G1.got?QU.noun+' Acquirer':'Failed at '+QU.noun);
  const [,rank,face,lines]=rated?TIERS.find(t=>p<=t[0]):[0,'','palm',NORATE],best=L.filter(x=>x.res==='c'&&x.raw.trim()).sort((a,b)=>b.raw.length-a.raw.length)[0],q=pick(QUOTES);
  app.className=won?'win':'fail';$('game').hidden=true;const e=$('end');e.hidden=false;
  const seal=r=>`<svg viewBox="0 0 28 28" role="img" aria-label="${{c:'cooked',s:'survived',b:'failed',d:'dead'}[r]}"><rect width="28" height="28" rx="3" fill="${{c:G,s:'#2a7d6b',b:R,d:K}[r]}"/>${{s:'<path d="M7 14 l5 6 l9 -12" fill="none" stroke="#fffaf0" stroke-width="3.5"/>',c:`<path d="M14 5 l3 6 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1 Z" fill="${K}"/>`,b:'<path d="M8 8 l12 12 m0 -12 l-12 12" stroke="#fffaf0" stroke-width="3.5"/>',d:'<path d="M7 25 V12 Q7 4 14 4 Q21 4 21 12 V25 Z" fill="#efe6d2"/><path d="M14 8 V18 M10 12 H18" stroke="#1a1322" stroke-width="2.5"/>'}[r]}</svg>`;
- const pct=rated?`${p}%`:won?'lost':'dead',official=!G1.extra&&!G1.replay;mem.worked[QI+'done']=1;try{localStorage.setItem('unc-played','1')}catch{}e.innerHTML=`<div class="art"><div class="sun"></div><div class="uncbox" id="u2"></div><div class="host"><b>${pick(lines)}</b></div></div><div class="foot"><div class="wrap"><div class="scroll"><div class="ttl">${title}</div><div class="pct">${rated?pct:pct.toUpperCase()}</div>${rated?`<p>uncultured</p><div class="scale" role="img" aria-label="${p} on a scale from cultured to a danger to society"><i style="left:${p}%"></i></div><p class="tier">${rank}</p><p class="rank" id="rank" aria-live="polite"></p>`:`<p>No rating. Only winners get one.</p>`}<div class="seals">${L.map(x=>seal(x.res)).join('')}</div><p>${won?(G1.got?QU.win:QU.lose):`You died in scene ${G1.n} of ${QU.path.length}.`}</p>${G1.debt?`<p>Unc lost <b>€${G1.debt}</b> on scratch cards.</p>`:''}${G1.met?'<p>You met <b>Goose Tzu</b>. Nobody will believe you.</p>':form==='gerald'?'<p>Gerald is in charge now.</p>':''}${!official?`<p><b>Unc isn't counting this one.</b>${mem.done?`<br>Today's official result: ${mem.done.pct}`:''}</p>`:''}${best?`<p>Best move: <i>"${esc(best.raw.trim())}"</i></p>`:''}<p class="q">${G1.cookie?`${esc(G1.cookie)}<small>Your cookie</small>`:`"${q[0]}"<small>${q[1]}</small>`}</p></div><div style="height:22px"></div><button class="btn" id="share">${!official&&mem.done?'Share your official result':'Share the shame'}</button><button class="btn two" id="again">Play again (just for fun)</button><button class="btn two" id="other">Try another quest</button>${G1.cookie?'':`<p class="fine">The quotes are as real as Unc's age.</p>`}</div></div>`;
+ const pct=rated?`${p}%`:won?'lost':'dead',official=!G1.extra&&!G1.replay;mem.worked[QI+'done']=1;played(QI);try{localStorage.setItem('unc-played','1')}catch{}e.innerHTML=`<div class="art"><div class="sun"></div><div class="uncbox" id="u2"></div><div class="host"><b>${pick(lines)}</b></div></div><div class="foot"><div class="wrap"><div class="scroll"><div class="ttl">${title}</div><div class="pct">${rated?pct:pct.toUpperCase()}</div>${rated?`<p>uncultured</p><div class="scale" role="img" aria-label="${p} on a scale from cultured to a danger to society"><i style="left:${p}%"></i></div><p class="tier">${rank}</p><p class="rank" id="rank" aria-live="polite"></p>`:`<p>No rating. Only winners get one.</p>`}<div class="seals">${L.map(x=>seal(x.res)).join('')}</div><p>${won?(G1.got?QU.win:QU.lose):`You died in scene ${G1.n} of ${QU.path.length}.`}</p>${G1.debt?`<p>Unc lost <b>€${G1.debt}</b> on scratch cards.</p>`:''}${G1.met?'<p>You met <b>Goose Tzu</b>. Nobody will believe you.</p>':form==='gerald'?'<p>Gerald is in charge now.</p>':''}${!official?`<p><b>Unc isn't counting this one.</b>${mem.done?`<br>Today's official result: ${mem.done.pct}`:''}</p>`:''}${best?`<p>Best move: <i>"${esc(best.raw.trim())}"</i></p>`:''}<p class="q">${G1.cookie?`${esc(G1.cookie)}<small>Your cookie</small>`:`"${q[0]}"<small>${q[1]}</small>`}</p></div><div style="height:22px"></div><button class="btn" id="share">${!official&&mem.done?'Share your official result':'Share the shame'}</button><button class="btn next" id="other">Play a new quest</button><button class="btn two" id="again">Same quest again</button>${G1.cookie?'':`<p class="fine">The quotes are as real as Unc's age.</p>`}</div></div>`;
  show('u2',face);if(G1.bald)$('u2').classList.add('bald');G1.cookie||(won?fanfare():sad());G1.cookie||react(face,won?1.1:2.1);e.scrollTop=0;
  const shareText=me=>`UNCULTURED: ${QU.title}\n${title}\n${L.map(x=>({c:'🔥',s:'✅',b:'❌',d:'💀'}[x.res])).join('')}\n${rated?`${p}% uncultured. ${rank}.`:'No rating. Unc only rates winners.'}\n${me?me+'\n':''}${G1.cookie?`🥠 ${G1.cookie}`:`"${q[0]}" - ${q[1]}`}${G1.debt?`\nUnc lost €${G1.debt} on scratch cards`:''}${G1.met?'\nMet Goose Tzu 🪿':''}`;
  let txt=shareText('');if(official)mem.done={pct,txt};else if(mem.done)txt=mem.done.txt;save();
  if(official&&rated){const mine=mem.done;rankMe(p).then(me=>{if(!me)return;txt=mine.txt=shareText(me);save();if($('rank'))$('rank').textContent=me})}
- $('other').onclick=()=>{form='unc';let l=QUESTS.map((_,i)=>i).filter(i=>i!==QI&&!mem.worked[i+'done']);if(!l.length)l=QUESTS.map((_,i)=>i).filter(i=>i!==QI);useQuest(pick(l));$('end').hidden=true;$('start').hidden=false;show('u0','tired',1);duo();intro()};
+ $('other').onclick=()=>{form='unc';useQuest(freshQuest());$('end').hidden=true;$('start').hidden=false;show('u0','tired',1);duo();intro()};
  $('share').onclick=async()=>{const b=$('share'),home=/^https/.test(location.origin)?'\n'+location.origin:'',text=txt+home;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({text});else{await navigator.clipboard.writeText(text);b.textContent='Copied. Go embarrass yourself.'}}catch(x){if(x.name!=='AbortError')b.textContent="Couldn't copy. Take a screenshot."}};
  $('again').onclick=()=>{form='unc';begin()}}
 $('mute').onclick=()=>{muted=!muted;setMute();$('in').focus({preventScroll:true})};
 $('play').onclick=()=>{if(!morphing)begin()};
 $('u0').addEventListener('click',()=>{audio();morph('u0',form==='unc'?'gerald':'unc','tired',1,duo);side('side0')});
-const vv=window.visualViewport,fit=()=>{app.style.setProperty('--h',(vv?vv.height:innerHeight)+'px');app.style.top=(vv?vv.offsetTop:0)+'px'};
+const vv=window.visualViewport,fit=()=>{app.style.setProperty('--h',(vv?vv.height:innerHeight)+'px');app.style.top=(vv?vv.offsetTop:0)+'px';for(const m of [430,540,620])document.documentElement.classList.toggle('h'+m,(vv?vv.height:innerHeight)<=m)};
 (vv||window).addEventListener('resize',fit);vv&&vv.addEventListener('scroll',fit);fit();
 const duo=()=>form==='gerald'?side('side0',unc,'rage'):side('side0',gerald,'squint');
 show('u0','tired',1);setMute();duo();
-const intro=()=>{$('quest').textContent=QU.title;$('today').textContent=QI!==today?'Bonus quest. Just for fun.':mem.done?"You already played today. This one's just for fun.":"Today's quest";app.className=''};
-const asked=/[?&]quest=(\d+)/.exec(location.search);useQuest(asked&&QUESTS[asked[1]-1]?asked[1]-1:today);intro();
+const intro=()=>{$('quest').textContent=QU.title;$('today').textContent=QI!==today?(mem.done?'Today is done. Bonus quest:':'Bonus quest. Just for fun.'):mem.done?"You already played today. This one's just for fun.":"Today's quest";app.className=''};
+const asked=/[?&]quest=(\d+)/.exec(location.search);useQuest(asked&&QUESTS[asked[1]-1]?asked[1]-1:mem.done?freshQuest():today);intro();
 </script>
 </body>
 </html>
