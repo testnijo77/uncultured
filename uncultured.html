@@ -95,25 +95,14 @@ input:focus{outline:0;border-color:#ffd070}
 #end .foot{background:var(--m2);padding-top:22px}
 .seals{display:flex;gap:6px;justify-content:center;margin:12px 0}
 .seals svg{width:36px;height:36px}
-.q{font-style:italic;font-size:25px!important;line-height:1.1}
-.q small{display:block;font-style:normal;font-size:18px}
-.puff{position:absolute;left:50%;top:0;height:100%;transform:translate(-50%,0);z-index:2;pointer-events:none;overflow:visible;animation:puff 1.05s both}
-.puff{transform-origin:50% 55%}
-@keyframes puff{0%{transform:translate(-50%,0) scale(.1) rotate(-20deg);opacity:1}32%{transform:translate(-50%,0) scale(1.12) rotate(4deg)}58%{transform:translate(-50%,0) scale(1.06) rotate(0);opacity:1}100%{transform:translate(-50%,-6%) scale(1.5) rotate(8deg);opacity:0}}
-.fth{animation:fth 1s both;transform-box:fill-box}
-@keyframes fth{to{transform:translateY(190px) rotate(220deg)}}
-.wob>svg:first-child{animation:wob .42s linear}
-@keyframes wob{20%{transform:scale(1.12,.84)}45%{transform:scale(.8,1.14) rotate(-5deg)}70%{transform:scale(1.18,.78) rotate(5deg)}}
-#u0{cursor:pointer}
-.side{position:absolute;z-index:2;left:max(-6px,calc(50% - 340px));bottom:74px;height:50%;aspect-ratio:1;pointer-events:none;clip-path:inset(-60% -60% 0 -60%);transform:translate(-30%,135%) rotate(-20deg);transition:transform .32s cubic-bezier(.3,1.5,.5,1),visibility .32s;visibility:hidden}
-.side.on{transform:none;visibility:visible}
-.side svg{width:100%;height:100%;overflow:hidden;display:block}
-.side.unc svg{transform:rotate(13deg);overflow:visible}.side.bald .hair{display:none}
-.side b{position:absolute;left:58%;top:-14%;font:normal 21px/1 var(--loud);background:#fffaf0;border:3px solid var(--ink);padding:5px 9px 4px;white-space:nowrap;transform:rotate(-4deg)}
-#start .side{bottom:-6px;height:44%}
-.out>svg{animation:out .34s ease-in forwards}.in>svg{animation:in .4s cubic-bezier(.2,.9,.3,1.2)}
-@keyframes out{to{transform:translate(-130%,10%) rotate(-40deg)}}
-@keyframes in{from{transform:translate(130%,0) rotate(14deg)}}
+#end .pct small{display:block;font:bold 21px/1 Grenze,Georgia,serif;color:var(--ink);margin-top:2px}
+#end .fun{font-size:18px;opacity:.8}
+/* the quote and who "said" it: one card, the name is a plate on its edge */
+.quote{position:relative;margin:30px 6px 34px;background:#fffaf0;color:var(--ink);border:3px solid var(--ink);box-shadow:0 0 0 3px var(--gold);padding:19px 18px 35px;transform:rotate(-1deg)}
+.quote blockquote{margin:0;font-size:28px;line-height:1.08;font-style:italic;font-weight:bold;text-wrap:balance}
+.quote:before{content:"\201C";position:absolute;left:10px;top:-17px;width:38px;height:38px;border-radius:50%;background:#b92d1f;color:#fffaf0;font:bold 56px/60px Georgia,serif;text-align:center}
+.quote figcaption{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#ffd45e;border:2px solid var(--gold);font-size:19px;font-weight:bold;line-height:1;padding:6px 16px 8px}
+.quote.cookie:before{display:none}
 #debt{position:absolute;z-index:4;top:50px;left:max(14px,calc(50% - 266px));color:var(--bone);font-weight:bold;font-size:19px;text-shadow:0 0 5px var(--ink),0 0 5px var(--ink),0 0 3px var(--ink)}
 @media(max-width:620px){.host{padding-top:22px}#debt[hidden]~.host{padding-top:0}}
 @media(min-width:621px){#game .side{bottom:0!important;height:62%}}
@@ -1664,10 +1653,12 @@ const freshQuest=()=>{const h=oldQuests(),l=QUESTS.map((_,i)=>i).filter(i=>i!==Q
 function finish(){if(G1.lives>0&&G1.got&&!G1.cookie){morphing=0;phase='end';$('in').blur();return treat()}morphing=0;phase='end';quiet();$('in').blur();const won=G1.lives>0,rated=won&&!!G1.got,L=G1.log,c=r=>L.filter(x=>x.res===r).length,T=G1.tags,top=Object.keys(T).sort((a,b)=>T[b]-T[a])[0];
  let p=38+c('c')*8+c('b')*11+c('d')*18-c('s')*6+(T.junk||0)*7+(T.swear||0)*7+(T.violent||0)*6+(T.rude||0)*9+(T.chat||0)*3-(T.polite||0)*7;p=Math.max(3,Math.min(99,p));
  const title=!won?{violent:'Lost a Fight Over '+QU.noun,rude:'Died Arguing With Unc',chat:'Died Chatting',junk:'Death by Keyboard',slow:'Died Waiting',swear:'Died Swearing'}[top]||'Died Near '+QU.noun:{violent:QU.noun+' Criminal',liar:`Certified ${QU.noun} Liar`,rude:'Came Here to Insult Unc',chat:'Came Here to Chat',gamble:'Bad Influence',polite:'Suspiciously Nice',junk:'Keyboard Survivor',swear:'Unc\'s Least Favorite',aura:'Aura Farmer',slow:'Slowest Shopper Alive'}[top]||(G1.got?QU.noun+' Acquirer':'Failed at '+QU.noun);
- const [,rank,face,lines]=rated?TIERS.find(t=>p<=t[0]):[0,'','palm',NORATE],best=L.filter(x=>x.res==='c'&&x.raw.trim()).sort((a,b)=>b.raw.length-a.raw.length)[0],q=pick(QUOTES);
+ const [,rank,face,lines]=rated?TIERS.find(t=>p<=t[0]):[0,'','palm',NORATE],q=pick(QUOTES),
+  extra=G1.met?'You met <b>Goose Tzu</b>. Nobody will believe you.':form==='gerald'?'Gerald is in charge now.':G1.debt?`Unc lost <b>€${G1.debt}</b> on scratch cards.`:won&&!G1.got?QU.lose:'';
  app.className=won?'win':'fail';$('game').hidden=true;const e=$('end');e.hidden=false;
  const seal=r=>`<svg viewBox="0 0 28 28" role="img" aria-label="${{c:'cooked',s:'survived',b:'failed',d:'dead'}[r]}"><rect width="28" height="28" rx="3" fill="${{c:G,s:'#2a7d6b',b:R,d:K}[r]}"/>${{s:'<path d="M7 14 l5 6 l9 -12" fill="none" stroke="#fffaf0" stroke-width="3.5"/>',c:`<path d="M14 5 l3 6 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1 Z" fill="${K}"/>`,b:'<path d="M8 8 l12 12 m0 -12 l-12 12" stroke="#fffaf0" stroke-width="3.5"/>',d:'<path d="M7 25 V12 Q7 4 14 4 Q21 4 21 12 V25 Z" fill="#efe6d2"/><path d="M14 8 V18 M10 12 H18" stroke="#1a1322" stroke-width="2.5"/>'}[r]}</svg>`;
- const pct=rated?`${p}%`:won?'lost':'dead',official=!G1.extra&&!G1.replay;mem.worked[QI+'done']=1;played(QI);try{localStorage.setItem('unc-played','1')}catch{}e.innerHTML=`<div class="art"><div class="sun"></div><div class="uncbox" id="u2"></div><div class="host"><b>${pick(lines)}</b></div></div><div class="foot"><div class="wrap"><div class="scroll"><div class="ttl">${title}</div><div class="pct">${rated?pct:pct.toUpperCase()}</div>${rated?`<p>uncultured</p><div class="scale" role="img" aria-label="${p} on a scale from cultured to a danger to society"><i style="left:${p}%"></i></div><p class="tier">${rank}</p><p class="rank" id="rank" aria-live="polite"></p>`:`<p>No rating. Only winners get one.</p>`}<div class="seals">${L.map(x=>seal(x.res)).join('')}</div><p>${won?(G1.got?QU.win:QU.lose):`You died in scene ${G1.n} of ${QU.path.length}.`}</p>${G1.debt?`<p>Unc lost <b>€${G1.debt}</b> on scratch cards.</p>`:''}${G1.met?'<p>You met <b>Goose Tzu</b>. Nobody will believe you.</p>':form==='gerald'?'<p>Gerald is in charge now.</p>':''}${!official?`<p><b>Unc isn't counting this one.</b>${mem.done?`<br>Today's official result: ${mem.done.pct}`:''}</p>`:''}${best?`<p>Best move: <i>"${esc(best.raw.trim())}"</i></p>`:''}<p class="q">${G1.cookie?`${esc(G1.cookie)}<small>Your cookie</small>`:`"${q[0]}"<small>${q[1]}</small>`}</p></div><div style="height:22px"></div><button class="btn" id="share">${!official&&mem.done?'Share your official result':'Share the shame'}</button><button class="btn next" id="other">Play a new quest</button><button class="btn two" id="again">Same quest again</button>${G1.cookie?'':`<p class="fine">The quotes are as real as Unc's age.</p>`}</div></div>`;
+ const pct=rated?`${p}%`:won?'lost':'dead',official=!G1.extra&&!G1.replay;mem.worked[QI+'done']=1;played(QI);try{localStorage.setItem('unc-played','1')}catch{}e.innerHTML=`<div class="art"><div class="sun"></div><div class="uncbox" id="u2"></div><div class="host"><b>${pick(lines)}</b></div></div><div class="foot"><div class="wrap"><div class="scroll"><div class="ttl">${title}</div><div class="pct">${rated?`${pct}<small>uncultured</small>`:pct.toUpperCase()}</div>${rated?`<div class="scale" role="img" aria-label="${p} on a scale from cultured to a danger to society"><i style="left:${p}%"></i></div><p class="tier">${rank}</p><p class="rank" id="rank" aria-live="polite"></p>`:''}<div class="seals">${L.map(x=>seal(x.res)).join('')}</div>${extra?`<p>${extra}</p>`:''}${!official?`<p class="fun">Just for fun.${mem.done?` Today's result: <b>${mem.done.pct}</b>`:''}</p>`:''}</div>
+ <figure class="quote${G1.cookie?' cookie':''}"><blockquote>${G1.cookie?esc(G1.cookie):q[0]}</blockquote><figcaption>${G1.cookie?'Your fortune cookie':q[1]}</figcaption></figure><button class="btn" id="share">${!official&&mem.done?'Share your official result':'Share the shame'}</button><button class="btn next" id="other">Play a new quest</button><button class="btn two" id="again">Same quest again</button>${G1.cookie?'':`<p class="fine">The quotes are as real as Unc's age.</p>`}</div></div>`;
  show('u2',face);if(G1.bald)$('u2').classList.add('bald');G1.cookie||(won?fanfare():sad());G1.cookie||react(face,won?1.1:2.1);e.scrollTop=0;
  const shareText=me=>`UNCULTURED: ${QU.title}\n${title}\n${L.map(x=>({c:'🔥',s:'✅',b:'❌',d:'💀'}[x.res])).join('')}\n${rated?`${p}% uncultured. ${rank}.`:'No rating. Unc only rates winners.'}\n${me?me+'\n':''}${G1.cookie?`🥠 ${G1.cookie}`:`"${q[0]}" - ${q[1]}`}${G1.debt?`\nUnc lost €${G1.debt} on scratch cards`:''}${G1.met?'\nMet Goose Tzu 🪿':''}`;
  let txt=shareText('');if(official)mem.done={pct,txt};else if(mem.done)txt=mem.done.txt;save();
