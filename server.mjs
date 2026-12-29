@@ -188,8 +188,9 @@ export function toGame(text, scene, Q) {
   if (v.tag !== 'none' && !(v.tag === 'junk' && res !== 'b')) j.tag = v.tag;
   const paths = Object.keys(Q.routes), note = Q.q[scene].note || '';
   if (scene === Q.path[0]) j.go = paths['abcd'.indexOf(v.route)] || paths[paths.length - 1];
-  if (/item is gained/i.test(note) && v.item === 'gained') j.got = 1;
-  if (/item is lost/i.test(note) && v.item === 'lost') j.got = 0;
+  // an answer that works in a deciding scene always brings the item, whatever the AI ticked
+  if ((/item is gained/i.test(note) || scene === 'end') && (v.item === 'gained' || res === 'c' || res === 's')) j.got = 1;
+  if (/item is lost/i.test(note) && v.item === 'lost' && res === 'b') j.got = 0;
   return j;
 }
 
@@ -228,12 +229,13 @@ async function next(req, res) {
   const plan = end && Q.ends && Object.hasOwn(Q.ends, v.route) ? Q.ends[v.route] : s.t;
   const notes = [s.note && s.note.replace(/The item is (gained|lost)[^.]*\./i, ''),
     end && 'This is the last scene of the whole story.',
+    end && !v.got && 'It must leave one last realistic chance to still get it.',
     (end || /item is/i.test(s.note || '')) && `The player ${v.got ? 'already has' : 'does NOT have'} ${Q.item}.`,
     s.word && 'It must be a question or remark the player can answer with one single word.'];
   const user = `Goal: ${Q.goal}\nStory so far:\n${tell(story)}\n\nPlanned next scene (${firm ? 'fixed' : 'loose'}): ${plan}\nNotes: ${notes.filter(Boolean).join(' ')}`;
   try {
     const j = JSON.parse(await ASK[PROVIDER](user, WRITER, NEXT)), t = tidy(j.next, 200);
-    if (t.length < 8 || t.length > (s.word ? 75 : 100)) throw new Error('scene too short or too long');
+    if (t.length < 8 || t.length > (s.word ? 90 : 100)) throw new Error('scene too short or too long');
     console.log(`${Date.now() - t0} ms  [${v.quest + 1} ${k}] next scene, plan ${j.plan}`);
     send(res, 200, { t, kept: firm || j.plan === 'kept' });
   } catch (e) {
@@ -258,7 +260,8 @@ async function judge(req, res) {
   const s = Q.q[scene], t0 = Date.now(), notes = [kept === false && !fixed(Q, scene) ? '' : s.note];
   if (scene === Q.path[0]) notes.push('Paths: ' + Object.values(Q.routes).map((d, i) => `${'abcd'[i]} = ${d}`).join('; ') + '.');
   if (/item is/i.test(s.note || '') || scene === 'end') notes.push(`The item is ${Q.item}.`);
-  if (scene === 'end') notes.push(`This is the last scene. The player ${got ? 'has' : 'does NOT have'} the item.`);
+  if (scene === 'end') notes.push(got ? 'This is the last scene. The player has the item and keeps it, even if the answer goes wrong.' : "This is the last scene. The player does NOT have the item yet, this is the last chance. If the answer works (cooked or survived), your outcome must show how they get it after all.");
+  if (/item is gained/i.test(s.note || '')) notes.push('If the answer works (cooked or survived), your outcome must show the player getting the item. If it goes wrong, they do not get it.');
   if (scene !== 'end' && !/item is/i.test(s.note || '')) notes.push(`The player ${got ? 'already has' : 'does NOT have'} ${Q.item}. Your outcome must not change that, not even when it's cooked: then they only win this one moment.`);
   if (s.word) notes.push('The player may answer with one word only.');
   const user = `Goal: ${Q.goal}\n${story.length ? `Story so far:\n${tell(story)}\n\n` : ''}Scene: ${text || s.t || 'Mom opens the door and asks for the milk.'}\nNotes: ${notes.filter(Boolean).join(' ')}\nPlayer's answer: ${JSON.stringify(answer)}`;
