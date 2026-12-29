@@ -1448,8 +1448,13 @@ function talk(txt){
 /* ---------- AI judge (only when the game runs on its server) ---------- */
 let ai=false;if(location.protocol.startsWith('http'))fetch('/ai').then(r=>r.json()).then(x=>ai=x.on===true).catch(()=>{});
 // short answers we have a joke for stay prewritten, everything else goes to the AI
-const wantsAI=j=>ai&&j.via&&!(j.via==='scene'&&j.words<=(Q[cur].word?9:3));
-const askAI=raw=>fetch('/judge',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({quest:QI,scene:cur,answer:raw.trim(),got:G1.got}),signal:AbortSignal.timeout(4500)}).then(r=>r.ok?r.json():null).then(j=>j&&/^(c|s|b|d|no|q|i)$/.test(j.res)&&typeof j.out==='string'?j:null).catch(()=>null);
+const wantsAI=j=>ai&&j.via&&!(!G1.fresh&&j.via==='scene'&&j.words<=(Q[cur].word?9:3));
+const askAI=raw=>fetch('/judge',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({quest:QI,scene:cur,answer:raw.trim(),got:G1.got,text:G1.text,kept:G1.kept,story:G1.story}),signal:AbortSignal.timeout(4500)}).then(r=>r.ok?r.json():null).then(j=>j&&/^(c|s|b|d|no|q|i)$/.test(j.res)&&typeof j.out==='string'?j:null).catch(()=>null);
+
+// While the player reads what happened, the AI rewrites the next scene so that it follows from it.
+const coming=()=>{const [a,b]=QU.path[G1.n].split('|');return b&&!G1.got?b:a.replace('*',G1.route)};
+function askNext(){G1.next=null;if(!ai||G1.lives<=0||G1.n>=QU.path.length)return;const n=G1.next={k:coming()};
+ n.p=fetch('/next',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({quest:QI,scene:n.k,route:G1.route,got:G1.got,story:G1.story}),signal:AbortSignal.timeout(4500)}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j.t==='string'&&j.t)n.j=j}).catch(()=>{}).then(()=>{n.done=1})}
 
 /* ---------- sound ---------- */
 let ac,out,muted=false,tune=0,noteT,urgency=0;
@@ -1551,14 +1556,14 @@ let G1,cur,left,total,last,raf,phase='menu',nextT,hostT;
 const lamps=n=>{$('lives').innerHTML=[0,1,2].map(i=>lamp(2+i*27,i<n)).join('');$('lives').setAttribute('aria-label',n+' lives left')};
 const lose=n=>{G1.debt+=n;$('debt').textContent=G1.debt?`Unc: −€${G1.debt}`:'';$('debt').hidden=!G1.debt};
 const say=(t,ms)=>{clearTimeout(hostT);$('host').innerHTML=t?`<b>${esc(t)}</b>`:'';if(t&&ms)hostT=setTimeout(()=>$('host').innerHTML='',ms)};
-function begin(){if(new Date().toISOString().slice(0,10)!==day)return location.reload();audio();side('side');G1={extra:QI!==today,replay:QI===today?!!mem.done:!!mem.worked[QI+'done'],used:structuredClone(mem.worked),met:form==='goose'?1:0,peeks:QU.path.slice(1).map((_,i)=>i+1).sort(()=>Math.random()-.5).slice(0,2),chats:0,rude:0,n:0,lives:3,route:Object.keys(QU.routes)[0],got:0,log:[],tags:{},teased:0,idle:0,gooseLeft:2,goosed:form!=='unc'?1:0,debt:0,taps:0,...(z=>({fuseAt:z<.025?2+(Math.random()*3|0):0,gooseAt:z>=.025&&z<.25?2+(Math.random()*3|0):0}))(Math.random())};$('start').hidden=$('end').hidden=true;$('game').hidden=false;$('in').focus();lamps(3);lose(0);if(form==='addict')lose(5);setMute();tune=0;music();scene(QU.path[0])}
+function begin(){if(new Date().toISOString().slice(0,10)!==day)return location.reload();audio();side('side');G1={story:[],extra:QI!==today,replay:QI===today?!!mem.done:!!mem.worked[QI+'done'],used:structuredClone(mem.worked),met:form==='goose'?1:0,peeks:QU.path.slice(1).map((_,i)=>i+1).sort(()=>Math.random()-.5).slice(0,2),chats:0,rude:0,n:0,lives:3,route:Object.keys(QU.routes)[0],got:0,log:[],tags:{},teased:0,idle:0,gooseLeft:2,goosed:form!=='unc'?1:0,debt:0,taps:0,...(z=>({fuseAt:z<.025?2+(Math.random()*3|0):0,gooseAt:z>=.025&&z<.25?2+(Math.random()*3|0):0}))(Math.random())};$('start').hidden=$('end').hidden=true;$('game').hidden=false;$('in').focus();lamps(3);lose(0);if(form==='addict')lose(5);setMute();tune=0;music();scene(QU.path[0])}
 // somebody who never finished a game gets a nudge in the first scene
 const newbie=()=>{try{return !localStorage.getItem('unc-played')}catch{return true}};
-function scene(k){
- cur=k;phase='type';G1.n++;const q=Q[k];clearTimeout(nextT);
+function scene(k,w){
+ G1.fresh=w?1:0;G1.kept=w?w.kept:true;cur=k;phase='type';G1.n++;const q=Q[k];clearTimeout(nextT);
  app.className=q.word?'word':'night';$('art').classList.remove('shake');
  show('u1',q.word?'rage':'squint');if(G1.n===1)react('squint',.2);else if(q.word)react('rage',.15);$('u1').className='uncbox'+(G1.lives===1?' bald':'');
- $('count').textContent=G1.n+'/'+QU.path.length;$('text').textContent=k==='end'&&QU.ends?QU.ends[G1.route]:q.t;
+ $('count').textContent=G1.n+'/'+QU.path.length;$('text').textContent=G1.text=w?w.t:k==='end'&&QU.ends?QU.ends[G1.route]:q.t;
  $('stamp').className='stamp'+(q.word?' w on':'');$('stamp').innerHTML=q.word?'<span>ONE WORD</span>':'';$('stamp').style.setProperty('--k',1);
  $('note').className='note';$('foe').innerHTML=FOE[q.foe];$('pen').hidden=true;$('in').value='';$('in').placeholder=q.word?'One word. No spaces.':G1.n===1&&!mem.done&&!G1.replay&&newbie()?'Type anything. Really.':'What do you do?';$('in').focus({preventScroll:true});
  side('side',form==='gerald'?unc:0,'tired');say(G1.n===1?(G1.replay?"Back already? This one doesn't count.":'Nephew. You have three lives.'):'',2600);G1.peak=0;
@@ -1601,7 +1606,7 @@ function reveal(j,raw){unhand(/^[bdi]$/.test(j.res)?'toss':'take');
  const word=wasGoose&&j.res!=='d'?{b:'HONK',s:'HONK?',c:'HONK!!!'}[j.res]:fresh(j.res,STAMP);
  const justBald=bad&&G1.lives===1&&j.res!=='d';if(justBald)G1.bald=1;$('u1').className='uncbox'+(j.say==='luck'?' drop':'')+(G1.lives===1?' bald':'');
  $('stamp').className='stamp on '+(bad?'':j.res);$('stamp').innerHTML=`<span>${word}</span>`;$('stamp').style.setProperty('--k',Math.min(1,8.5/word.length));
- $('art').classList.remove('shake');void $('art').offsetWidth;$('art').classList.add('shake');lamps(G1.lives);$('text').textContent=fill(j.out);thud();
+ $('art').classList.remove('shake');void $('art').offsetWidth;$('art').classList.add('shake');lamps(G1.lives);$('text').textContent=fill(j.out);G1.story.push({t:G1.text,a:raw.trim().slice(0,120),o:fill(j.out)});askNext();thud();
  // the face makes its noise first, then the little tune. Sometimes he stays quiet.
  const loud=G1.lives===0||justBald||j.say==='luck'||Math.random()<(j.res==='s'?.6:.9),now=G1.n;if(loud)react(G1.lives===0?'dead':justBald?'wail':j.say==='luck'?'shock':mood,.3);
  if(bad||j.res==='c')setTimeout(()=>{if(G1.n===now&&phase!=='end')bad?sad():fanfare()},!loud?220:G1.lives===0||justBald?1450:1000);
@@ -1620,7 +1625,10 @@ function reveal(j,raw){unhand(/^[bdi]$/.test(j.res)?'toss':'take');
  else if(turn==='goose')later(1300,5400,()=>{G1.met=1;side('side',gerald,'honk','HONK!');honk();say('Too close, Gerald. GERALD.');setTimeout(()=>{side('side');say('');morph('u1','goose','tired',0,()=>say('I am Goose Tzu.'))},1000)})}
 $('art').addEventListener('click',e=>{if(e.target.closest('button'))return;$('in').focus({preventScroll:true});if(phase==='result')advance();else if(phase==='type'&&form==='addict'&&!morphing&&G1.taps<6&&performance.now()-(G1.tapAt||0)>700){G1.tapAt=performance.now();G1.taps++;lose(5);scratch();say(fresh('tap'),1900)}});
 function advance(){if(phase!=='result'||morphing)return;clearTimeout(nextT);if(G1.lives<=0||G1.n>=QU.path.length)return finish();
- const [a,b]=QU.path[G1.n].split('|');scene(b&&!G1.got?b:a.replace('*',G1.route));urgency=0;music()}
+ const g=G1,n=G1.next,go=()=>{if(g!==G1||phase!=='turn')return;scene(coming(),n&&n.j);urgency=0;music()};phase='turn';
+ if(!n||n.done)return go();
+ // the next scene isn't written yet: wait a moment, then take the planned one
+ say('And then...');Promise.race([n.p,new Promise(r=>setTimeout(r,1800))]).then(go)}
 /* ---------- fortune cookie, only for players who really won ---------- */
 const COOK='#e3a24a',COOKD='#b8752a',COOKL='#f3c47c',st=`stroke="${K}" stroke-width="5" stroke-linejoin="round"`;
 const cookieArt=()=>{const bird=form==='gerald'||form==='goose',P=(d,c,x='')=>`<path d="${d}" fill="${c}" ${x}/>`,
