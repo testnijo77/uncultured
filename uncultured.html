@@ -1242,90 +1242,88 @@ const QUESTS=[
 for(const Q of QUESTS){Q.path??=['start','*2','mid','last','word','end'];
  for(const k in Q.q)if(Array.isArray(Q.q[k])){const [t,foe,note,...r]=Q.q[k];Q.q[k]={t,foe,note,r,s:k==='word'?8:k==='start'?20:t.length>45?16:14,word:k==='word'?1:0}}}
 
-// Fortune cookies for players who win. One line each, picked at random, no repeats until all were seen.
-const COOKIES=`Help. Unc locked me in the cookie factory.
-You just ate the paper, didn't you.
-Your next fart is a gamble. Fold.
-Big things are coming. It's a bus. Move.
-You will be rich. Wait, wrong cookie.
-A goose knows where you live.
-Go left. No. OTHER left. Too late.
-Never sneeze and fart at once. Pick one.
-This cookie was on the floor.
-You clap when the plane lands. We know.
-Stop googling it. It's gas.
-Someone saw you pick it. And eat it.
-You had three wishes. You used two on parking.
-Free advice: pants.
-Tonight, 2 a.m., you'll remember 2014. All of it.
-Look behind you. lol.
-Your mom told everyone about the rash.
-Love is coming. With an ankle monitor.
-You'd die first in a horror movie. "Hello? Who's there?"
-The dog doesn't love you. It's the ham.
-Your lucky animal is roadkill.
-Never microwave fish at work. They will find you.
-Your screen time called the police.
-You will step in something wet. In socks.
-One of your toes is planning something.
-Don't lick it. I know you're thinking about it.
-Someone here ate glue as a kid. It's you.
-You're built like a wet sandwich.
-You will fight a goose. Money's on the goose.
-Say "moist" out loud. Now look at everyone.
-Your Wi-Fi name is why they hate you.
-Error 404. Wisdom not found.
-You have two brain cells. They're divorced.
-Bro, it's a cookie. Get a therapist.
-Your forehead has its own zip code.
-They can see the bald spot. They took a vote.
-You will get rizz. In the next life.
-Unc licked this one.
-Your grandma can do more push-ups.
-Put the scissors down. Bangs won't fix this.
-You will be hit by a very slow scooter.
-That wasn't chocolate.
-You run like you're carrying soup.
-Call in sick. Say "it's leaking". No questions.
-You'll find five euros. Then a bear.
-If found, please return this idiot to their mom.
-Your shoelace is open. Made you look.
-Don't sit on the office printer again, Brian.
-You still owe the school a library book. Plus one kidney.
-Crying in the shower saves water.
-You told the waiter "you too". He tells everyone.
-Your crush found your old YouTube channel.
-There's a spider. It's fine. It moved.
-No.
-lol no.
-Ask again when you've showered.
-Never trust a man with clean Crocs.
-You snore in two languages.
-They all heard it. It echoed.
-You're not the main character. You're the guy who gets eaten.
-67. That's the whole fortune.
-You will live to 100. Smelling like this.
-Delete your search history. No, ALL of it.
-You pushed a door that says pull. It was automatic.
-You look like your passport photo.
-Every time you dance, a DJ quits.
-Your cat told the other cats.
-You're reading this on the toilet. Wipe.
-This was the last cookie. A child is crying.
-You'll win the lottery. The ticket's in the washing machine.
-You ate four spiders last night. One says hi.
-Your ex upgraded. It's the guy from the gym.
-Don't trust that fart. I repeat. Don't.
-You'll meet a tall stranger. It's a lamp. You're drunk.
-Your neighbor heard you sing. He's moving.
-You waved back. They meant the guy behind you.
-Never fight a man in one flip-flop. He's lost everything.
-You will get a call. It's your car's extended warranty.
-You're about to say "one more episode". Liar.
-Your belly button has a smell. Don't check. You checked.
-Beware of Kevin.
-Your milk expired in March. You're about to find out.
-You won. Now touch grass.`.split('\n');
+// Fortune cookies for players who win: life advice that takes itself too literally or gives up halfway.
+// Style set by the user: "Attack your heart before it attacks you." Picked at random, no repeats until all were seen.
+const COOKIES=`Attack your heart before it attacks you.
+Nothing is impossible, unless you can't do it.
+When there's a fork in the road, pull it out and eat your pasta already.
+Follow your dreams. Go back to bed.
+Kill two birds with one stone, then explain it to their family.
+If you can't stand the heat, sit down in it.
+Don't put all your eggs in one basket. Buy a fridge.
+Believe in yourself, because someone has to and it's not me.
+If opportunity knocks, pretend you're not home.
+Reach for the stars, but they're hot, so wear gloves.
+Don't let anyone bring you down. Take the elevator yourself.
+If you're going through hell, ask for the Wi-Fi.
+Always be yourself, unless the police ask.
+Sleep is important, so do it at work too.
+You only live once, so do it twice.
+Keep your friends close and your fries closer.
+If the glass is half empty, you drank it, idiot.
+Look before you leap, then don't leap, what's wrong with you.
+Never give up, unless it's hard.
+Every problem has a solution, and it's usually leaving.
+Stand up for what you believe in, unless you have a good seat.
+If you stumble, make it part of the dance, then go to the hospital.
+Don't run from your problems. Take the bus, it's faster.
+Catch your cold before it catches you.
+If you lose your mind, check your other jacket.
+The best things in life are free if you run fast enough.
+Think outside the box, but keep the box, you live there.
+If time flies, book a window seat.
+When a door closes, open it again. It's a door.
+Save water. Drink the shower.
+Don't bite the hand that feeds you. Bite the sandwich.
+If you can't beat them, ask them to hold still.
+Money doesn't grow on trees, so stop watering your wallet.
+Don't burn bridges while you're standing on them.
+If you want to go far, start closer.
+Your body is a temple, so charge an entry fee.
+Face your fears, but let them go first.
+If the early bird gets the worm, sleep in and get pizza.
+Be the bigger person. Stand on a chair.
+Make every second count: one, two, three. See? Easy.
+Give 100% every day, except when donating blood.
+If someone stabs you in the back, turn around so it's fair.
+When you hit rock bottom, check if there's a basement.
+Never look back, unless you're parking.
+If you have a skeleton in your closet, charge him rent.
+Don't judge a book by its cover. Don't read it either.
+You can't run from yourself, but you can walk really fast.
+If the world is against you, turn around. Now it's behind you.
+Drink enough water or you'll become a raisin with a job.
+Climb every mountain, then remember you parked at the bottom.
+If your heart is broken, turn it off and on again.
+Dig deep inside yourself, but wash your hands after.
+Nobody is perfect, so become nobody.
+If you can dream it, you were asleep.
+Don't wait for the right moment. Be wrong now.
+Let sleeping dogs lie. They were never honest anyway.
+If it isn't broken, you haven't touched it yet.
+If you're on thin ice, at least bring a drink.
+When pigs fly, bring an umbrella.
+Walk a mile in my shoes, then give them back. I need them.
+If you snooze, you lose, but you're well rested.
+Don't swim against the current. Get out. This is a car wash.
+The sky is the limit, so duck.
+Learn to walk before you run, and run before they see you.
+Treat others how you want to be treated, so give me 20 euros.
+Winners never quit, so they're still at work.
+Listen to your gut. It's been growling since noon.
+If you don't know where you're going, at least drive slower.
+Turn your weakness into strength, then lift me, I'm tired.
+Leave the past behind you, unless your keys are there.
+If you fail, try again. If you fail again, change your name.
+Stop and smell the roses, then pay, this is a shop.
+Two heads are better than one, but the hats get expensive.
+Love your neighbour, but not that loud, he has work.
+If the truth hurts, wear a helmet.
+Stay hungry, stay foolish, stay out of my fridge.
+Rise and shine, or just rise, or honestly neither.
+If you play with fire, you save on heating.
+Actions speak louder than words, so please chew quietly.
+Never stop learning, unless it's about your ex.`.split('\n');
 
 let QI=0,QU,Q;const useQuest=i=>{QI=i;QU=QUESTS[i];Q=QU.q};
 const fill=s=>s.replace(/\{x\}/g,QU.x);
