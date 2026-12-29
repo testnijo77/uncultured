@@ -103,6 +103,23 @@ input:focus{outline:0;border-color:#ffd070}
 .quote:before{content:"\201C";position:absolute;left:10px;top:-17px;width:38px;height:38px;border-radius:50%;background:#b92d1f;color:#fffaf0;font:bold 56px/60px Georgia,serif;text-align:center}
 .quote figcaption{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#ffd45e;border:2px solid var(--gold);font-size:19px;font-weight:bold;line-height:1;padding:6px 16px 8px}
 .quote.cookie:before{display:none}
+.puff{position:absolute;left:50%;top:0;height:100%;transform:translate(-50%,0);z-index:2;pointer-events:none;overflow:visible;animation:puff 1.05s both}
+.puff{transform-origin:50% 55%}
+@keyframes puff{0%{transform:translate(-50%,0) scale(.1) rotate(-20deg);opacity:1}32%{transform:translate(-50%,0) scale(1.12) rotate(4deg)}58%{transform:translate(-50%,0) scale(1.06) rotate(0);opacity:1}100%{transform:translate(-50%,-6%) scale(1.5) rotate(8deg);opacity:0}}
+.fth{animation:fth 1s both;transform-box:fill-box}
+@keyframes fth{to{transform:translateY(190px) rotate(220deg)}}
+.wob>svg:first-child{animation:wob .42s linear}
+@keyframes wob{20%{transform:scale(1.12,.84)}45%{transform:scale(.8,1.14) rotate(-5deg)}70%{transform:scale(1.18,.78) rotate(5deg)}}
+#u0{cursor:pointer}
+.side{position:absolute;z-index:2;left:max(-6px,calc(50% - 340px));bottom:74px;height:50%;aspect-ratio:1;pointer-events:none;clip-path:inset(-60% -60% 0 -60%);transform:translate(-30%,135%) rotate(-20deg);transition:transform .32s cubic-bezier(.3,1.5,.5,1),visibility .32s;visibility:hidden}
+.side.on{transform:none;visibility:visible}
+.side svg{width:100%;height:100%;overflow:hidden;display:block}
+.side.unc svg{transform:rotate(13deg);overflow:visible}.side.bald .hair{display:none}
+.side b{position:absolute;left:58%;top:-14%;font:normal 21px/1 var(--loud);background:#fffaf0;border:3px solid var(--ink);padding:5px 9px 4px;white-space:nowrap;transform:rotate(-4deg)}
+#start .side{bottom:-6px;height:44%}
+.out>svg{animation:out .34s ease-in forwards}.in>svg{animation:in .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes out{to{transform:translate(-130%,10%) rotate(-40deg)}}
+@keyframes in{from{transform:translate(130%,0) rotate(14deg)}}
 #debt{position:absolute;z-index:4;top:50px;left:max(14px,calc(50% - 266px));color:var(--bone);font-weight:bold;font-size:19px;text-shadow:0 0 5px var(--ink),0 0 5px var(--ink),0 0 3px var(--ink)}
 @media(max-width:620px){.host{padding-top:22px}#debt[hidden]~.host{padding-top:0}}
 @media(min-width:621px){#game .side{bottom:0!important;height:62%}}
