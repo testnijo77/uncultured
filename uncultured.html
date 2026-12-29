@@ -1563,11 +1563,11 @@ function scene(k,w){
  G1.fresh=w?1:0;G1.kept=w?w.kept:true;cur=k;phase='type';G1.n++;const q=Q[k];clearTimeout(nextT);
  app.className=q.word?'word':'night';$('art').classList.remove('shake');
  show('u1',q.word?'rage':'squint');if(G1.n===1)react('squint',.2);else if(q.word)react('rage',.15);$('u1').className='uncbox'+(G1.lives===1?' bald':'');
- $('count').textContent=G1.n+'/'+QU.path.length;$('text').textContent=G1.text=w?w.t:k==='end'&&QU.ends?QU.ends[G1.route]:q.t;
+ $('count').textContent=G1.n+'/'+QU.path.length;$('text').textContent=G1.text=w?w.t:k==='end'&&QU.ends?QU.ends[G1.route]:q.t;$('text').style.fontSize='';if(G1.text.length>88)$('text').style.fontSize=parseFloat(getComputedStyle($('text')).fontSize)*.88+'px';
  $('stamp').className='stamp'+(q.word?' w on':'');$('stamp').innerHTML=q.word?'<span>ONE WORD</span>':'';$('stamp').style.setProperty('--k',1);
  $('note').className='note';$('foe').innerHTML=FOE[q.foe];$('pen').hidden=true;$('in').value='';$('in').placeholder=q.word?'One word. No spaces.':G1.n===1&&!mem.done&&!G1.replay&&newbie()?'Type anything. Really.':'What do you do?';$('in').focus({preventScroll:true});
  side('side',form==='gerald'?unc:0,'tired');say(G1.n===1?(G1.replay?"Back already? This one doesn't count.":'Nephew. You have three lives.'):'',2600);G1.peak=0;
- total=q.s;left=total+1.2;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+ total=q.s;left=total+1.2+Math.max(0,G1.text.length-55)*.045;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
 function tick(t){if(phase!=='type')return;const dt=Math.min(.25,(t-last)/1000);last=t;if(!document.hidden)left-=dt;
  const f=1-Math.max(0,Math.min(1,left/total));urgency=f*f;const w=$('foe').parentNode.clientWidth;
  $('foe').style.transform=`translate(${20+f*(w-92)}px,${-Math.abs(Math.sin(t/(170-90*f)))*4}px) rotate(${Math.sin(t/(170-90*f))*4}deg)`;
@@ -1606,7 +1606,7 @@ function reveal(j,raw){unhand(/^[bdi]$/.test(j.res)?'toss':'take');
  const word=wasGoose&&j.res!=='d'?{b:'HONK',s:'HONK?',c:'HONK!!!'}[j.res]:fresh(j.res,STAMP);
  const justBald=bad&&G1.lives===1&&j.res!=='d';if(justBald)G1.bald=1;$('u1').className='uncbox'+(j.say==='luck'?' drop':'')+(G1.lives===1?' bald':'');
  $('stamp').className='stamp on '+(bad?'':j.res);$('stamp').innerHTML=`<span>${word}</span>`;$('stamp').style.setProperty('--k',Math.min(1,8.5/word.length));
- $('art').classList.remove('shake');void $('art').offsetWidth;$('art').classList.add('shake');lamps(G1.lives);$('text').textContent=fill(j.out);G1.story.push({t:G1.text,a:raw.trim().slice(0,120),o:fill(j.out)});askNext();thud();
+ $('art').classList.remove('shake');void $('art').offsetWidth;$('art').classList.add('shake');lamps(G1.lives);$('text').style.fontSize='';$('text').textContent=fill(j.out);G1.story.push({t:G1.text,a:raw.trim().slice(0,120),o:fill(j.out)});askNext();thud();
  // the face makes its noise first, then the little tune. Sometimes he stays quiet.
  const loud=G1.lives===0||justBald||j.say==='luck'||Math.random()<(j.res==='s'?.6:.9),now=G1.n;if(loud)react(G1.lives===0?'dead':justBald?'wail':j.say==='luck'?'shock':mood,.3);
  if(bad||j.res==='c')setTimeout(()=>{if(G1.n===now&&phase!=='end')bad?sad():fanfare()},!loud?220:G1.lives===0||justBald?1450:1000);

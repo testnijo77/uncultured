@@ -1,0 +1,25 @@
+// The moment a round goes off the rails (third scene). Three per quest, same order as in quests.mjs.
+// The AI ties them to the player's story. If it's too slow, they are shown as they are.
+export const TURNS = [
+/* 1 milk */ ["A funeral procession is following you. They think you're the hearse.","Police stop you. You match the description of a milk thief.","The store's on the news. Hostage situation. He wants milk too."],
+/* 2 haircut */ ["People are copying your haircut. A man's selling tickets.","A vet stops you. She says you have to come with her. Now.","The cousin's on the news. He's not a cousin. He's not a barber."],
+/* 3 flat */ ["Firemen kick the door in. Somebody reported the smell.","There's a man asleep under the laundry. He says he pays rent.","A TV crew walks in. The show's called \"Worst Flats Alive\"."],
+/* 4 gym */ ["They lock the doors. Nobody leaves until you do one pull-up.","Kevin announces your farewell fight. You're in it. So is Kevin.","A man in the sauna says he came to cancel too. In 2009."],
+/* 5 wardrobe */ ["You drilled through the wall. The neighbour's eye looks back.","The store calls. \"Stop building. That's not a wardrobe.\"","Two Swedish men in suits ring. They heard you skipped a step."],
+/* 6 parking */ ["The old man made a call. Eleven grandpas on scooters surround you.","A couple's getting married in the last spot. The priest looks at you.","A tow truck has your car on the hook. You're still in it."],
+/* 7 trousers */ ["The real owner of the trousers walks in. In his underpants.","Police walk in. Those trousers were last seen robbing a bank.","The cashier locks the doors and rings a bell. Your trial begins."],
+/* 8 date */ ["Alex's parents sit down. They brought a priest and a calendar.","Another Alex sits down. This one looks like the photo.","Alex whispers: \"Don't turn around. My husband's the chef.\""],
+/* 9 job */ ["The King of Norway's on line one. He's asking for you.","Another applicant has glued himself to your chair. He's smiling.","The boss just quit. She throws you the keys and runs."],
+/* 10 wifi */ ["The prince is at the door. With luggage. And a ring.","Grandma's live by accident. 40,000 people are watching you.","The whole street's offline. They're outside. They have torches."],
+/* 11 flight */ ["The pilot's behind you in the queue. He's late too. He's crying.","The speakers say your name. You've been reported as a lost child.","Your bag's ticking. It's your alarm clock. Nobody believes you."],
+/* 12 phone */ ["Your phone called the police by itself. They're in the corridor.","Mr. Brandt unlocked your phone. He's reading your chats. With voices.","The class is voting. You, or a day off. It's close."],
+/* 13 speech */ ["The groom's gone. The window's open. Everyone looks at you.","The bride's ex stands up with a guitar. He has a speech too.","The bride grabs the mic: \"Is it true?\" You don't know what."],
+/* 14 pizza */ ["A stag party kidnapped Marko. They want garlic dip by nine.","Marko's mom calls. He hasn't come home either. She blames you.","A rival driver offers you pizza. Marko's watching from a bush."],
+/* 15 toddler */ ["Ben called the police. They're here. They're on Ben's side.","Ben locked you out on the balcony. He waves. He has the remote.","Ben has your phone. He bought a horse. It's here."],
+/* 16 driving */ ["A man jumps in the back with a bag of cash. \"Drive.\"","Mr. Vogel's phone rings. His wife left him. For your instructor.","You've joined a funeral. You're leading it. Forty cars follow."],
+/* 17 club */ ["Bodyguards lift you up. They think you're the headliner.","The DJ fainted. Olga points at you. \"You. Play.\"","The whole queue's copying you now. They call you Father."],
+/* 18 mosquito */ ["Special forces storm in. Your neighbour reported a murder.","He's back. He brought his family. They're waiting in line.","Your landlord's here. The mosquito's been here longer. He stays."],
+/* 19 boss */ ["Somebody printed your text. It's on the wall. People are signing it.","Frau Keller locks the office. She's smelling people. One by one.","The soup company calls. They want to sponsor your text."],
+/* 20 dog */ ["Bruno joined a biker gang. He already has a vest.","A ransom note: \"We have Bruno. Please take him back.\"","Bruno's on live TV. He's running for mayor. He's ahead."],
+/* 21 toilet */ ["A marathon sweeps you along. You're in third place.","A tour group thinks you're the guide. Forty people follow you.","Someone's auctioning the only toilet key. It's at 900 euros."],
+];
